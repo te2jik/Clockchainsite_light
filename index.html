@@ -10,22 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FAF8F3;          /* warm off-white */
-    --paper-2:#F1EEE7;        /* panel tint */
-    --ink:#14150F;            /* near-black text */
-    --ink-2:#54564C;          /* secondary */
-    --ink-3:#8B8C82;          /* tertiary / labels */
-    --line:#E4E0D6;           /* hairline */
-    --line-2:#D3CEC1;
-    --green:#00A848;          /* clear green accent */
-    --green-deep:#067A38;     /* deeper green for text on light */
-    --green-soft:#E9F3EB;
+    --paper:#F7F9FB;          /* cool near-white */
+    --paper-2:#EEF2F6;        /* cool panel tint */
+    --ink:#0B0F14;            /* neutral near-black */
+    --ink-2:#4A535E;          /* cool secondary */
+    --ink-3:#838E9B;          /* cool tertiary / labels */
+    --line:#E0E6EC;           /* cool hairline */
+    --line-2:#CCD4DD;
+    --green:#00C46A;          /* brighter, crisper green */
+    --green-deep:#03A85A;     /* vivid green for text on light */
+    --green-soft:#E2F6EC;
     --max:1240px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;background:var(--paper)!important;color-scheme:light}
   html,body{background:var(--paper)!important;overflow-x:hidden;max-width:100%}
-  @media (prefers-color-scheme:dark){html,body{background:#FAF8F3!important;color:#14150F!important}}
+  @media (prefers-color-scheme:dark){html,body{background:#F7F9FB!important;color:#0B0F14!important}}
   body{
     color:var(--ink);
     font-family:'Hanken Grotesk',sans-serif;
@@ -42,7 +42,7 @@
   .timeaxis .tick{position:absolute;left:40px;width:9px;height:1px;background:var(--green);transform:translateX(-4px)}
 
   /* ===== header ===== */
-  header{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.8);
+  header{position:sticky;top:0;z-index:50;background:rgba(247,249,251,.82);
     backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
   .nav{max-width:var(--max);margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
@@ -80,7 +80,8 @@
   .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center;margin-top:8px}
 
   /* the convergence instrument (right side) */
-  .converge{position:relative;border-left:1px solid var(--line);padding-left:44px}
+  .converge{position:relative;background:#0B0F14;border:1px solid #1A2129;border-radius:16px;padding:34px 36px;
+    box-shadow:0 24px 60px -20px rgba(11,15,20,.45),0 4px 16px -8px rgba(11,15,20,.3)}
   .converge .head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
   .converge .head .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--ink-3)}
@@ -156,16 +157,18 @@
   .eco-copy p{font-size:18px;color:var(--ink-2);max-width:46ch;line-height:1.62;font-weight:300}
   .eco-stats{display:flex;margin-top:42px;border-top:1px solid var(--ink)}
   .eco-stat{padding:26px 30px 0 0;flex:1}
-  .eco-stat .n{font-family:'Hanken Grotesk',sans-serif;font-size:40px;font-weight:600;letter-spacing:-.02em}
+  .eco-stat .n{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:500;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;display:flex;align-items:baseline;height:42px}
+  .eco-stat .n .u{font-size:.5em;margin-left:3px;color:var(--ink-3);font-weight:400}
+  .eco-stat .n.sym{font-size:42px;font-weight:400}
   .eco-stat .n.green{color:var(--green-deep)}
-  .eco-stat .l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
+  .eco-stat .l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:12px;line-height:1.4}
   .globe-stage{position:relative;width:100%;max-width:min(520px,100%);margin:0 auto}
   .globe3d{width:100%;max-width:100%;aspect-ratio:1/1;overflow:hidden;position:relative}
   .globe3d::before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 42%, #FFFFFF, var(--paper-2));z-index:-1}
   .globe3d canvas{display:block;width:100%!important;height:100%!important;max-width:100%!important}
   .globe-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
   .globe-time #globeClock{font-family:'JetBrains Mono',monospace;font-size:clamp(24px,4vw,36px);font-weight:500;
-    color:var(--ink);letter-spacing:.01em;text-shadow:0 0 22px rgba(250,248,243,.95),0 1px 8px rgba(250,248,243,.95)}
+    color:var(--ink);letter-spacing:.01em;text-shadow:0 0 22px rgba(247,249,251,.96),0 1px 8px rgba(247,249,251,.96)}
 
   /* end cta */
   .endcta{position:relative;z-index:2;padding:130px 0;text-align:center}
@@ -193,13 +196,14 @@
     .timeaxis::before,.timeaxis .tick{left:20px}
   }
 
-  .panel-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-top:1px solid var(--line)}
+  .panel-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border-top:1px solid var(--line)}
   .panel-grid .pg{padding:18px 0;border-bottom:1px solid var(--line)}
-  .panel-grid .pg:nth-child(odd){border-right:1px solid var(--line);padding-right:24px}
-  .panel-grid .pg:nth-child(even){padding-left:24px}
+  .panel-grid .pg{border-right:1px solid var(--line);padding-right:20px}
+  .panel-grid .pg:last-child{border-right:none}
+  .panel-grid .pg:not(:first-child){padding-left:20px}
   .panel-grid .pk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
-  .panel-grid .pv{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
-  .panel-grid .pv .u{font-size:13px;color:var(--ink-3)}
+  .panel-grid .pv{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:500;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;display:flex;align-items:baseline;line-height:1}
+  .panel-grid .pv .u{font-size:12px;color:var(--ink-3);margin-left:4px;font-weight:400}
 
   .ready-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
   .rcard{padding:32px 28px 32px 0;border-right:1px solid var(--line)}
@@ -214,6 +218,21 @@
   .claim .ck{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--green-deep);margin-bottom:22px}
   .claim p{font-size:17px;color:var(--ink-2);line-height:1.5;max-width:30ch}
   @media(max-width:880px){.claim-grid{grid-template-columns:1fr}.claim{padding:24px 0;border-right:none}}
+
+  .claim-h{font-family:'Hanken Grotesk',sans-serif;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:14px 0 16px;color:var(--ink)}
+  .claim .ck{line-height:1.4}
+
+  /* clock card: dark surface, light text (light theme) */
+  .converge .lbl{color:#7E8893!important}
+  .converge .state{color:#00E27A!important}
+  .converge .bigtime{color:#F4F6F8!important}
+  .converge .bigtime .ms{color:#00E27A!important}
+  .converge .panel-grid{border-top-color:#222B34!important}
+  .converge .panel-grid .pg{border-right-color:#222B34!important;border-bottom-color:#222B34!important}
+  .converge .panel-grid .pk{color:#7E8893!important}
+  .converge .panel-grid .pv{color:#F4F6F8!important}
+  .converge .panel-grid .pv .u{color:#7E8893!important}
+  .converge .conv-foot{color:#69727C!important}
 </style>
 </head>
 <body>
@@ -225,8 +244,8 @@
     <a class="brand" href="#top">
       <span class="markwrap" id="markwrap">
         <svg class="mark-svg" viewBox="0 0 100 100" aria-hidden="true">
-          <path id="crescent" fill="#00A848" fill-rule="evenodd" d="M50 0.3 a49.7 49.7 0 1 0 0 99.4 a49.7 49.7 0 1 0 0 -99.4 Z M50 1.5 a38.4 38.4 0 1 1 0 76.8 a38.4 38.4 0 1 1 0 -76.8 Z"/>
-          <circle id="dot" cx="50" cy="19.4" r="19.4" fill="#00A848"/>
+          <path id="crescent" fill="#00C46A" fill-rule="evenodd" d="M50 0.3 a49.7 49.7 0 1 0 0 99.4 a49.7 49.7 0 1 0 0 -99.4 Z M50 1.5 a38.4 38.4 0 1 1 0 76.8 a38.4 38.4 0 1 1 0 -76.8 Z"/>
+          <circle id="dot" cx="50" cy="19.4" r="19.4" fill="#00C46A"/>
         </svg>
       </span>
       <b>Clockchain</b>
@@ -251,11 +270,11 @@
 
 <section class="hero" id="top">
   <div class="hero-inner">
-    <div class="kicker"><span class="pip"></span>The Trustless, Unified Time Standard for Web3 and beyond</div>
+    <div class="kicker"><span class="pip"></span>Live · Clockchain Network</div>
     <div class="hero-grid">
       <div class="hero-left">
-        <h1 class="display">Clockchain doesn't tell time.<br>It <span class="it">proves</span> it.</h1>
-        <p class="lede">A unified global time standard — aggregated across sources and verified on-chain with deterministic 1-second precision. Cryptographically secured. <strong>Tamper-proof. Fully auditable.</strong></p>
+        <h1 class="display">Time you can <span class="it">prove.</span></h1>
+        <p class="lede">The internet runs on clocks <strong>nobody can verify.</strong> Clockchain is a decentralized, cryptographically verifiable time standard — <strong>anchored on-chain every second.</strong></p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#">Try the Testnet →</a>
           <a class="btn btn-ghost" href="#problem">Why it matters</a>
@@ -271,10 +290,10 @@
         <div class="panel-grid">
           <div class="pg"><div class="pk">Block Height</div><div class="pv">#75,368,161</div></div>
           <div class="pg"><div class="pk">Drift vs UTC</div><div class="pv">±0.006<span class="u"> ms</span></div></div>
-          <div class="pg"><div class="pk">Nodes</div><div class="pv">127</div></div>
+          
           <div class="pg"><div class="pk">Block Time</div><div class="pv">1.00<span class="u"> s</span></div></div>
         </div>
-        <div class="conv-foot">Secured by validator nodes · Proof-of-Time · updated just now</div>
+        <div class="conv-foot">Verified on-chain · Proof-of-Time · updated just now</div>
       </div>
     </div>
   </div>
@@ -285,13 +304,13 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-label"><span class="n">01</span>The problem</div>
-      <h2 class="sec-title">When time can be nudged, <span class="it">truth gets bent.</span></h2>
-      <p class="sec-lede">Decades on, time online is still broken. We still rely on trust, not proof.</p>
+      <h2 class="sec-title">Issues around <span class="it">timekeeping and timestamps.</span></h2>
+      <p class="sec-lede">Existing time synchronization protocols like NTP, TAI, UTC, GPS, and timestamp protocols such as ISO 8601 and RFC 3339, despite their widespread use, are susceptible to manipulation and inaccuracies due to their reliance on centralized sources, the inability to verify the data and a lack of a unified global standard. This discrepancy poses significant risks in sectors where precise timekeeping and time-stamping is essential.</p>
     </div>
     <div class="claim-grid">
-      <div class="claim"><div class="ck">01</div><p>block.timestamp is approximate and manipulable.</p></div>
-      <div class="claim"><div class="ck">02</div><p>Existing time standards — UTC, NTP, GPS, ISO, RFC — can be spoofed, and logs falsified.</p></div>
-      <div class="claim"><div class="ck">03</div><p>The lack of a verifiable, unified time standard leads to audit and compliance risk.</p></div>
+      <div class="claim"><div class="ck">01 · What is Clockchain?</div><h4 class="claim-h">A new type of blockchain clock.</h4><p>A new type of blockchain clock, setting a new standard of global timekeeping and timestamping. A verifiable and immutable version of time, Clockchain serves critical sectors like finance, supply chain, and autonomous systems. With its decentralized structure and token economy the Clockchain network is a democratic solution for the digital age, defining the future of time.</p></div>
+      <div class="claim"><div class="ck">02 · Vision</div><h4 class="claim-h">A foundational pillar of Web3 infrastructure.</h4><p>Our vision is to secure and revolutionize the integrity of time-related data through blockchain technology, becoming a foundational pillar of Web3 infrastructure. We aim to enable autonomous systems to operate with enhanced accountability, transparency, and trust.</p></div>
+      <div class="claim"><div class="ck">03 · Mission</div><h4 class="claim-h">A new global standard for time.</h4><p>The Clockchain is a time focused blockchain network. Its mission is to create a new global standard for accuracy and security in timekeeping and timestamping, and integrating these innovations into forthcoming Web 3.0 applications.</p></div>
     </div>
   </div>
 </section>
@@ -301,12 +320,13 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-label"><span class="n">02</span>The solution</div>
-      <h2 class="sec-title">The first trustless, unified time standard — <span class="it">across RWA, TradFi, DeFi, Robotics, and AI.</span></h2>
+      <h2 class="sec-title">Three primitives, <span class="it">working together.</span></h2>
+      <p class="sec-lede">A decentralized physical network of certified time sources, aggregated by AI, validated on-chain through Proof-of-Time consensus.</p>
     </div>
     <div class="cols">
-      <div class="col"><span class="num">01</span><h3>Multi-ecosystem Interoperability</h3><p>Chain-agnostic time standard that synchronizes on-chain and off-chain systems across digital and real-world ecosystems.</p></div>
-      <div class="col"><span class="num">02</span><h3>Coordination and Time-Gating</h3><p>Trusted notion of time that allows contracts, systems, and workflows to be automated across multiple environments.</p></div>
-      <div class="col"><span class="num">03</span><h3>Settlement, Reconciliation and Compliance</h3><p>Shared time reference that allows management of transactions and records across on-chain and off-chain systems.</p></div>
+      <div class="col"><span class="num">01</span><h3>Decentralized timestamping via DePIN</h3><p>A physical infrastructure network of global certification authorities — atomic clocks, NICT, GPS — manages timestamping across regions for accuracy that no single authority can tamper with.</p><div class="meta">DePIN · distributed sources</div></div>
+      <div class="col"><span class="num">02</span><h3>AI + blockchain integration</h3><p>AI models reconcile time data across heterogeneous sources, weighting and ranking inputs in real time, then propagating the validated state to nodes worldwide for instant consensus.</p><div class="meta">Adaptive consensus · sub-second</div></div>
+      <div class="col"><span class="num">03</span><h3>Proof-of-Time consensus</h3><p>A new consensus mechanism that aggregates time data from all global sources and validates it on-chain — ensuring accuracy and consistency across every block, every second.</p><div class="meta">PoT · on-chain validation</div></div>
     </div>
   </div>
 </section>
@@ -347,8 +367,8 @@
         <p>A chain-agnostic time standard that synchronizes on-chain and off-chain systems across DeFi, TradFi, AI and robotics — powering coordination, time-gating, settlement and reconciliation, all secured by $CCTT.</p>
         <div class="eco-stats">
           <div class="eco-stat"><div class="n green">$CCTT</div><div class="l">Native token</div></div>
-          <div class="eco-stat"><div class="n">∞</div><div class="l">Open nodes</div></div>
-          <div class="eco-stat"><div class="n">1s</div><div class="l">Deterministic precision</div></div>
+          <div class="eco-stat"><div class="n sym">∞</div><div class="l">Open nodes</div></div>
+          <div class="eco-stat"><div class="n">1<span class="u">s</span></div><div class="l">Deterministic precision</div></div>
         </div>
       </div>
       <div class="globe-stage"><div id="globe3d" class="globe3d"></div><div class="globe-time"><span id="globeClock">00:00:00</span></div></div>
@@ -388,7 +408,7 @@
   <div class="wrap foot">
     <a class="brand" href="#top">
       <span class="markwrap" style="width:22px;height:22px">
-        <svg class="mark-svg" viewBox="0 0 100 100"><path fill="#00A848" fill-rule="evenodd" d="M50 0.3 a49.7 49.7 0 1 0 0 99.4 a49.7 49.7 0 1 0 0 -99.4 Z M50 1.5 a38.4 38.4 0 1 1 0 76.8 a38.4 38.4 0 1 1 0 -76.8 Z"/><circle cx="50" cy="19.4" r="19.4" fill="#00A848"/></svg>
+        <svg class="mark-svg" viewBox="0 0 100 100"><path fill="#00C46A" fill-rule="evenodd" d="M50 0.3 a49.7 49.7 0 1 0 0 99.4 a49.7 49.7 0 1 0 0 -99.4 Z M50 1.5 a38.4 38.4 0 1 1 0 76.8 a38.4 38.4 0 1 1 0 -76.8 Z"/><circle cx="50" cy="19.4" r="19.4" fill="#00C46A"/></svg>
       </span>
       <b style="font-size:18px">Clockchain</b>
     </a>
